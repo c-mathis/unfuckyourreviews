@@ -37,7 +37,7 @@ test('handoff is opt-in, server-only, idempotent, privacy-minimized and fails ba
  }finally{globalThis.fetch=original;}
 });
 test('browser accepts only the private payment-domain path; referral/repeat/analytics behavior remains separate',()=>{
- const context={window:{},URL};vm.runInNewContext(readFileSync(new URL('../../marketing/ufyt-confirmation-handoff-v1.js',import.meta.url),'utf8'),context);
+ const context={window:{},URL};vm.runInNewContext(readFileSync(new URL('./fixtures/ufyt-confirmation-handoff-v1.js',import.meta.url),'utf8'),context);
  const destination=context.window.ufytConfirmationDestination,valid='https://payments.ufyt.dev/confirmation/'+'a'.repeat(64);
  assert.equal(destination({route:'ufyt',confirmation_url:valid},'/thank-you'),valid);
  for(const result of [{duplicate:true,confirmation_url:valid},{route:'resolution',confirmation_url:valid},{confirmation_url:'https://evil.example/'+valid},{confirmation_url:valid+'?email=private@example.invalid'},{confirmation_url:valid+'#private'}])assert.equal(destination(result,'/old'),'/old');

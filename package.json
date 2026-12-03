@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "test": "node --test \"test/**/*.test.mjs\""
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "test:production": "node --test \"test/ufyt-*.test.mjs\" \"test/cmd-*.test.mjs\""
   }
 }

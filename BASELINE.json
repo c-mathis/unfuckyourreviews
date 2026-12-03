@@ -1,6 +1,10 @@
 {
   "sourceCommit": "4a655f4730c770ef3d27d581e66afe71514ba003",
   "worker": "unfuck-leads-worker",
-  "productionVersion": "faaff2ba-21b3-4e3f-99ef-3a597721e583",
-  "accountId": "07f5b381edefe80d98ed78bcdea4a7ed"
+  "productionVersion": "e40fd50d-4854-4eb5-9865-59b0990d1832",
+  "accountId": "07f5b381edefe80d98ed78bcdea4a7ed",
+  "previousVerifiedProductionVersion": "1cd9c6c8-3c47-430b-b75e-bede20c0ef43",
+  "sourceBranch": "ufyt-calendly-host-invites-20261202",
+  "sourceBaseline": "fd3315b plus the recovered production lead-config.js included in this change",
+  "notes": "Existing sourceCommit refers to historical imported snapshot; current deployment source is this branch."
 }

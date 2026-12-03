@@ -1,3 +1,4 @@
+import { handleCalendlyHostInvite } from './ufyt-calendly-host-invites.js';
 import { resolutionDebt, hasResolutionConsent, processResolutionDeliveries, checkResolutionConnection, RESOLUTION_PATH } from './ufyt-resolution.js';
 import {quickLaunchConfirmation} from './ufyt-quick-launch.js';
 import {
@@ -161,6 +162,9 @@ export default {
     }
 
     // UFYT email follow-up sequence + booking/reply signals (bearer-protected).
+    if (path === '/api/ufyt/calendly-host-invite') {
+      return handleCalendlyHostInvite(request, env);
+    }
     if (path.startsWith('/api/ufyt/')) {
       const handled = await handleUfytEmailSequenceRequest(request, env, path);
       if (handled) return handled;
