@@ -35,6 +35,8 @@ UFYT_PHONE = "213-752-5732"
 UFYT_EMAIL_FROM = "Trevon R <trevon@unfuckyourtaxes.com>"
 UFYT_EMAIL_REPLY_TO = "trevon@unfuckyourtaxes.com"
 UFYT_BOOKING_NOTIFICATION_EMAILS = "hello@unfuckyourtaxes.com"
+# Calendly event verified 2026-12-03: no automations/reminders/follow-up; UFYT owns reminders.
+UFYT_CALENDLY_CLIENT_REMINDERS_ENABLED = "true"
 CMD_NOTIFICATION_EMAILS = "cameron@axesagency.com"
 
 # Resolution deliveries are due after two minutes. Other existing tasks run every five minutes.

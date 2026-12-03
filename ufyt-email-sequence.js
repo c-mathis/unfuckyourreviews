@@ -1162,6 +1162,7 @@ async function sendBookingMessage(env, config, row) {
 
   let skip = null;
   if (row.status !== 'confirmed') skip = `booking-${row.status}`;
+  else if (row.source === 'calendly' && ['lead_24h','lead_1h'].includes(row.kind) && env.UFYT_CALENDLY_CLIENT_REMINDERS_ENABLED !== 'true') skip = 'calendly-client-reminders-disabled';
   else if (row.kind === 'assume_showed') {
     if (row.outcome) skip = `outcome-${row.outcome}`;
     else if (lead && lead.status !== 'booked') skip = `lead-${lead.status}`;

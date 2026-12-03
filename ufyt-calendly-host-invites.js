@@ -1,3 +1,4 @@
+import {readIntegrationJson} from './ufyt-integration-auth.js';
 // Internal-only bridge. It does not call booking/lead/CRM handlers or address invitees.
 export const TREVON = 'trevon@apextaxteam.com';
 const FROM = 'Unfuck Your Taxes <leads@unfuckyourtaxes.com>';
@@ -49,22 +50,8 @@ export function renderHostInvite(body) {
 /** Uses the existing integration secret and sender. Recipients and organizer cannot be supplied by callers. */
 export async function handleCalendlyHostInvite(request,env) {
   if(new URL(request.url).pathname!=='/api/ufyt/calendly-host-invite') return null;
-  if(request.method!=='POST') return response({success:false,error:'Method not allowed'},405);
-  if(!env.UFYT_INTEGRATION_SECRET) return response({success:false,error:'Not configured'},503);
-  const supplied=request.headers.get('Authorization')||'';
-  const encoder=new TextEncoder();
-  const [a,b]=await Promise.all([supplied,`Bearer ${env.UFYT_INTEGRATION_SECRET}`].map(s=>crypto.subtle.digest('SHA-256',encoder.encode(s))));
-  const aa=new Uint8Array(a),bb=new Uint8Array(b);let diff=0;
-  for(let i=0;i<aa.length;i++)diff|=aa[i]^bb[i];
-  if(diff) return response({success:false,error:'Unauthorized'},401);
-  let body;
-  try {
-    const reader=request.body?.getReader();if(!reader)throw new Error();
-    let size=0;const chunks=[];
-    for(;;){const item=await reader.read();if(item.done)break;size+=item.value.length;if(size>16_384){await reader.cancel();return response({success:false,error:'Too large'},413);}chunks.push(item.value);}
-    const bytes=new Uint8Array(size);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}
-    body=JSON.parse(new TextDecoder().decode(bytes));
-  } catch {return response({success:false,error:'Invalid invitation'},400);}
+  const parsed=await readIntegrationJson(request,env);if(parsed instanceof Response)return parsed;
+  const {body}=parsed;
   if(!validHostInvite(body))return response({success:false,error:'Invalid invitation'},400);
   if(!env.UFYT_RESEND_API_KEY)return response({success:false,error:'Sender unavailable'},503);
   try {

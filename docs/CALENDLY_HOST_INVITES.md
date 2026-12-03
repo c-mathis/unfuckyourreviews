@@ -38,3 +38,31 @@ customer message was created. Inbox/calendar receipt/acceptance by Trevon was no
 Local evidence: lilongwe/.context/trevon-invite-live-receipts.json and
 trevon-live-test-state.json. Rollback must also disable CALENDLY_TREVON_INVITES_ENABLED
 in booking, or queued internal invitations will keep retrying an absent receiver.
+
+
+## December 3 shared CRM integration
+
+A separate /api/ufyt/calendly-booking route now imports appointment facts, updates the
+canonical booked lead/CRM meeting, stops acquisition follow-ups and queues the usual
+reminders/outcome jobs. It never calls the ordinary booking confirmation/alert senders.
+The host-invite route remains independent, so Alonzo's already-sent calendar invitation
+was not resent. Both routes reuse a bounded common integration-auth reader.
+
+Current production lead version bfededbc-adf4-4a70-b72a-dbe6cb99c906; booking version
+ba877b08-54bc-4cd2-a8a4-f77d27d589dc. Migration 0010 adds only the import ledger; source
+booking migration 0004 adds a separate CRM outbox/review table. Existing bindings were
+preserved, with only the documented notification-policy and CRM feature flags added.
+
+Calendly event UI verified no automations, email/text reminders or follow-up on December 3.
+UFYT_CALENDLY_CLIENT_REMINDERS_ENABLED=true therefore queues the existing 24h/1h client
+reminders exactly once. Calendly owns initial confirmations. An import has no immediate
+mail call; only staff/outcome and reviewed reminder jobs are queued. The sender also
+checks reminder ownership at send time. Native changes/cancellations reconcile on the
+minute tick, keep sent jobs immutable and preserve unrelated meetings.
+
+44 booking tests and 66 production-supported lead tests pass, including exact-email and
+canonical duplicate identity, no-email replay, lease/revision ordering, cancellation,
+reschedule, sent-reminder preservation, sender policy and unchanged 9:30 fixtures. The
+new source import is hands-on verified with Alonzo's real booking: visible in CRM, one
+appointment, one activity, five jobs, no confirmation or host-invite resend. See booking
+docs/CALENDAR_SYNC.md for operation, policy ownership, ambiguity handling and recovery.
